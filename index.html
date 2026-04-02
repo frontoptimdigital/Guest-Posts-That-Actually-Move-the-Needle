@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Covert Links — Authority Guest Posts</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #080c08;
+  --surface:  #0d120d;
+  --card:     #111711;
+  --card2:    #151c15;
+  --border:   #1d2b1d;
+  --border2:  #273d27;
+  --green:    #4ade80;
+  --green2:   #16a34a;
+  --amber:    #fbbf24;
+  --amber2:   #d97706;
+  --red:      #f87171;
+  --cyan:     #67e8f9;
+  --white:    #eef5ee;
+  --ghost:    #9ab09a;
+  --muted:    #4d6b4d;
+  --muted2:   #2e452e;
+  /* ahrefs mock palette */
+  --ah-bg:    #1a1f2e;
+  --ah-card:  #222840;
+  --ah-border:#2e3550;
+  --ah-orange:#ff7043;
+  --ah-blue:  #4a9eff;
+  --ah-green: #26c281;
+  --ah-text:  #d0d8f0;
+  --ah-muted: #7a88b0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Barlow',sans-serif;
+  font-size:15px;
+  line-height:1.75;
+  max-width:840px;
+  margin:0 auto;
+  padding:0 0 80px;
+}
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.06) 3px,rgba(0,0,0,.06) 4px);
+  pointer-events:none;z-index:998;
+}
+
+/* ─ hazard tape ─ */
+.tape{
+  background:repeating-linear-gradient(-45deg,#fbbf24 0,#fbbf24 12px,#0d0d0d 12px,#0d0d0d 24px);
+  height:14px;
+}
+
+/* ─ status bar ─ */
+.statusbar{
+  background:#000;
+  border-bottom:1px solid #1a2a1a;
+  padding:6px 20px;
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:'Share Tech Mono',monospace;font-size:10px;
+}
+.statusbar .left{color:var(--muted);}
+.statusbar .right{color:var(--green);}
+.blink{animation:blink 1.1s step-end infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+/* ─ ticker ─ */
+.ticker{background:#000;border-bottom:1px solid var(--border);padding:6px 0;overflow:hidden;}
+.ticker-inner{
+  white-space:nowrap;display:inline-block;
+  animation:tick 30s linear infinite;
+  font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--green);letter-spacing:1px;
+}
+@keyframes tick{from{transform:translateX(840px);}to{transform:translateX(-100%);}}
+
+/* ─ hero ─ */
+.hero{
+  background:
+    radial-gradient(ellipse at 50% -10%,rgba(74,222,128,.09) 0%,transparent 60%),
+    radial-gradient(ellipse at 90% 90%,rgba(251,191,36,.05) 0%,transparent 50%),
+    var(--bg);
+  padding:56px 28px 48px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.hero-eyebrow{
+  font-family:'Share Tech Mono',monospace;font-size:10px;
+  color:var(--green);letter-spacing:3.5px;text-transform:uppercase;
+  margin-bottom:22px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:36px;height:1px;background:var(--green);opacity:.4;}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(48px,11vw,96px);
+  line-height:.88;
+  letter-spacing:3px;
+  color:var(--white);
+  text-shadow:0 0 80px rgba(74,222,128,.15);
+}
+.hero h1 .g{color:var(--green);}
+.hero h1 .a{color:var(--amber);}
+.hero-rule{
+  width:80px;height:2px;
+  background:linear-gradient(90deg,transparent,var(--green),transparent);
+  margin:22px auto 16px;
+}
+.hero-sub{
+  font-size:15px;color:var(--ghost);
+  max-width:560px;margin:0 auto;
+  line-height:1.7;
+}
+.hero-sub strong{color:var(--white);}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:24px;}
+.bdg{
+  font-family:'Share Tech Mono',monospace;font-size:10px;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 13px;border-radius:2px;
+  border:1px solid var(--border2);color:var(--ghost);
+}
+.bdg.g{border-color:var(--green);color:var(--green);box-shadow:0 0 12px rgba(74,222,128,.1);}
+.bdg.a{border-color:var(--amber2);color:var(--amber);}
+
+/* ─ section ─ */
+.sec{padding:40px 28px;border-bottom:1px solid var(--border);}
+.sec.dark{background:var(--surface);}
+.lbl{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--green);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+.lbl.a{color:var(--amber);}
+.h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,44px);letter-spacing:1px;line-height:1;margin-bottom:6px;}
+.h2 .g{color:var(--green);}
+.h2 .a{color:var(--amber);}
+.subdesc{font-size:13.5px;color:var(--ghost);margin-bottom:24px;max-width:600px;line-height:1.65;}
+
+/* ─ callout boxes ─ */
+.callout{
+  border-left:3px solid var(--green);
+  background:#07130a;
+  padding:16px 20px;
+  font-size:14px;color:#aacaaa;
+  margin:20px 0;line-height:1.75;
+}
+.callout.a{border-color:var(--amber);background:#120e02;color:#c8a850;}
+.callout strong{color:var(--white);}
+.callout.red-c{border-color:var(--red);background:#130707;color:#c8a0a0;}
+
+/* ─ pain / gain grid ─ */
+.pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:22px;}
+@media(max-width:540px){.pg-grid{grid-template-columns:1fr;}}
+.pg-card{background:var(--card);border:1px solid var(--border);padding:20px;}
+.pg-card h4{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.8px;margin-bottom:10px;}
+.pg-card h4.r{color:#f87171;}
+.pg-card h4.g{color:var(--green);}
+.pg-card p{font-size:13px;color:var(--ghost);line-height:1.65;margin-bottom:10px;}
+.pg-card ul{list-style:none;font-size:13px;color:var(--ghost);}
+.pg-card ul li{padding:4px 0;border-bottom:1px solid var(--border);}
+.pg-card ul li:last-child{border-bottom:none;}
+.pg-card ul.red li::before{content:'✗  ';color:var(--red);}
+.pg-card ul.grn li::before{content:'✓  ';color:var(--green);}
+
+/* ─ AHREFS MOCKUP ─ */
+.ah-wrap{
+  background:var(--ah-bg);
+  border:1px solid var(--ah-border);
+  border-radius:8px;
+  overflow:hidden;
+  margin:22px 0;
+  font-family:'Barlow',sans-serif;
+}
+.ah-topbar{
+  background:#151a28;
+  border-bottom:1px solid var(--ah-border);
+  padding:8px 14px;
+  display:flex;align-items:center;gap:10px;
+}
+.ah-dot{width:10px;height:10px;border-radius:50%;}
+.ah-topbar .url{font-size:11px;color:var(--ah-muted);font-family:'Share Tech Mono',monospace;margin-left:6px;}
+.ah-topbar .badge{
+  margin-left:auto;
+  font-size:10px;font-family:'Share Tech Mono',monospace;
+  background:#ff7043;color:#fff;padding:2px 8px;border-radius:2px;
+}
+.ah-metrics{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  border-bottom:1px solid var(--ah-border);
+}
+@media(max-width:560px){.ah-metrics{grid-template-columns:repeat(3,1fr);}}
+.ah-metric{
+  padding:14px 12px;
+  border-right:1px solid var(--ah-border);
+  text-align:center;
+}
+.ah-metric:last-child{border-right:none;}
+.ah-metric .label{font-size:10px;color:var(--ah-muted);letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px;}
+.ah-metric .val{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;}
+.ah-metric .val.orange{color:var(--ah-orange);}
+.ah-metric .val.blue{color:var(--ah-blue);}
+.ah-metric .val.green{color:var(--ah-green);}
+.ah-metric .val.white{color:#fff;}
+.ah-metric .sub{font-size:10px;color:var(--ah-muted);margin-top:2px;}
+
+/* traffic chart area */
+.ah-chart-area{padding:16px 16px 8px;}
+.ah-chart-label{font-size:11px;color:var(--ah-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;font-family:'Share Tech Mono',monospace;}
+.ah-chart{position:relative;height:80px;}
+.ah-chart svg{width:100%;height:100%;}
+.ah-chart-footer{display:flex;justify-content:space-between;font-size:10px;color:var(--ah-muted);font-family:'Share Tech Mono',monospace;padding:6px 0 10px;}
+
+/* geo table */
+.ah-geo{padding:0 16px 16px;}
+.ah-geo-title{font-size:11px;color:var(--ah-muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-family:'Share Tech Mono',monospace;padding-top:4px;border-top:1px solid var(--ah-border);}
+.ah-geo-row{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid #1e2540;}
+.ah-geo-row:last-child{border-bottom:none;}
+.ah-geo-flag{font-size:14px;flex-shrink:0;}
+.ah-geo-country{font-size:12px;color:var(--ah-text);flex:1;}
+.ah-geo-bar-wrap{width:120px;background:#2a3050;border-radius:2px;height:6px;overflow:hidden;}
+.ah-geo-bar{height:100%;background:var(--ah-orange);border-radius:2px;}
+.ah-geo-pct{font-size:11px;color:var(--ah-muted);font-family:'Share Tech Mono',monospace;min-width:36px;text-align:right;}
+.ah-geo-traffic{font-size:11px;color:var(--ah-green);font-family:'Share Tech Mono',monospace;min-width:54px;text-align:right;}
+
+/* spam meter */
+.ah-spam-row{
+  display:flex;align-items:center;gap:16px;
+  background:var(--ah-bg);border:1px solid var(--ah-border);
+  border-radius:6px;padding:14px 18px;margin:22px 0;
+}
+.ah-spam-left{text-align:center;min-width:70px;}
+.ah-spam-score{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--ah-green);line-height:1;}
+.ah-spam-label{font-size:10px;color:var(--ah-muted);letter-spacing:1px;font-family:'Share Tech Mono',monospace;}
+.ah-spam-bar-wrap{flex:1;}
+.ah-spam-bar-track{
+  height:8px;border-radius:4px;
+  background:linear-gradient(90deg,#26c281 0%,#fbbf24 50%,#f87171 100%);
+  position:relative;margin:6px 0;
+}
+.ah-spam-cursor{
+  position:absolute;top:-4px;
+  width:16px;height:16px;border-radius:50%;
+  background:#fff;border:2px solid #26c281;
+  transform:translateX(-50%);
+}
+.ah-spam-labels{display:flex;justify-content:space-between;font-size:10px;color:var(--ah-muted);font-family:'Share Tech Mono',monospace;}
+.ah-spam-verdict{font-size:12px;color:var(--ah-green);font-family:'Share Tech Mono',monospace;margin-top:4px;}
+
+/* ref domains mini chart */
+.ah-ref-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:flex-end;height:48px;margin:10px 0;}
+.ah-ref-bar{background:var(--ah-blue);border-radius:1px;opacity:.8;}
+.ah-ref-bar:hover{opacity:1;}
+
+/* ─ audit blocks ─ */
+.audit-4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;}
+@media(max-width:520px){.audit-4{grid-template-columns:1fr;}}
+.a-block{background:var(--card);border:1px solid var(--border);border-top:2px solid var(--green);padding:18px;}
+.a-block.a-top{border-top-color:var(--amber);}
+.a-block.c-top{border-top-color:var(--cyan);}
+.a-block.r-top{border-top-color:var(--red);}
+.a-block .blbl{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--green);text-transform:uppercase;margin-bottom:6px;}
+.a-block.a-top .blbl{color:var(--amber);}
+.a-block.c-top .blbl{color:var(--cyan);}
+.a-block.r-top .blbl{color:var(--red);}
+.a-block h4{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.8px;color:var(--white);margin-bottom:7px;}
+.a-block p{font-size:12.5px;color:var(--ghost);line-height:1.6;}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.pill{font-family:'Share Tech Mono',monospace;font-size:9.5px;padding:3px 9px;border-radius:2px;}
+.pill.g{background:#071a0c;border:1px solid #1a4424;color:var(--green);}
+.pill.a{background:#130e00;border:1px solid #3d2e00;color:var(--amber);}
+.pill.c{background:#03141a;border:1px solid #0e3040;color:var(--cyan);}
+
+/* ─ deliverables list ─ */
+.del-list{list-style:none;}
+.del-list li{
+  display:flex;gap:12px;align-items:flex-start;
+  padding:11px 0;border-bottom:1px solid var(--border);
+  font-size:13.5px;color:var(--ghost);
+}
+.del-list li:last-child{border-bottom:none;}
+.del-chk{
+  flex-shrink:0;width:20px;height:20px;
+  background:var(--green2);color:#fff;
+  font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:2px;
+}
+.del-chk.a{background:var(--amber2);}
+.del-list strong{color:var(--white);}
+.del-list .meta{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.8px;}
+
+/* ─ comparison table ─ */
+.ctable{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:24px;}
+.ctable th{
+  background:#0b1a0b;color:var(--amber);
+  font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:.8px;
+  padding:10px 14px;border:1px solid var(--border);text-align:left;
+}
+.ctable th:first-child{color:var(--muted);}
+.ctable td{padding:9px 14px;border:1px solid var(--border);color:var(--ghost);background:var(--card);}
+.ctable tr:hover td{background:var(--card2);}
+.ctable td.yes{color:var(--green);font-family:'Share Tech Mono',monospace;font-size:11px;font-weight:700;}
+.ctable td.no{color:var(--red);font-family:'Share Tech Mono',monospace;font-size:11px;font-weight:700;}
+.ctable td.em{color:var(--amber);font-weight:600;}
+
+/* ─ PACKAGE HEADER ─ */
+.pkg-hdr{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(251,191,36,.09) 0%,transparent 55%),
+    var(--surface);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:44px 28px 32px;text-align:center;
+}
+.pkg-hdr .h2{font-size:clamp(38px,8vw,68px);}
+.pkg-hdr p{font-size:14px;color:var(--ghost);font-style:italic;margin-top:8px;}
+
+/* ─ PACKAGE CARD ─ */
+.pkg{background:var(--card);border:1px solid var(--border);margin:0 28px 28px;position:relative;overflow:hidden;}
+.pkg::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.pkg.p1::before{background:var(--cyan);}
+.pkg.p2::before{background:var(--amber);}
+.pkg.p3::before{background:var(--green);}
+
+.pkg-top{
+  padding:24px 24px 18px;
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;
+}
+.codename{font-family:'Share Tech Mono',monospace;font-size:9.5px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:4px;}
+.pkg.p1 .codename{color:var(--cyan);}
+.pkg.p2 .codename{color:var(--amber);}
+.pkg.p3 .codename{color:var(--green);}
+.pkg-name{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:1.5px;line-height:1;color:var(--white);}
+.pkg-tagline{font-size:13px;color:var(--ghost);font-style:italic;margin-top:3px;}
+
+.price-block{text-align:right;}
+.price{font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:1;color:var(--amber);}
+.pkg.p1 .price{color:var(--cyan);}
+.pkg.p3 .price{color:var(--green);}
+.price span{font-size:20px;color:var(--muted);}
+.price-note{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.8px;margin-top:3px;}
+
+.ribbon{
+  position:absolute;top:16px;right:-30px;
+  background:var(--amber);color:#000;
+  font-family:'Share Tech Mono',monospace;font-size:9px;font-weight:700;
+  letter-spacing:1px;padding:4px 40px;transform:rotate(45deg);
+  text-transform:uppercase;
+}
+
+.pkg-body{
+  padding:22px 24px;
+  display:grid;grid-template-columns:1fr 1fr;gap:0 32px;
+}
+@media(max-width:540px){.pkg-body{grid-template-columns:1fr;}}
+
+.col-title{
+  font-family:'Share Tech Mono',monospace;font-size:9.5px;
+  letter-spacing:2px;color:var(--muted);text-transform:uppercase;
+  margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border);
+}
+.plist{list-style:none;margin-bottom:20px;}
+.plist li{
+  font-size:12.5px;color:var(--ghost);
+  padding:5px 0;border-bottom:1px solid var(--border);
+  display:flex;gap:8px;align-items:flex-start;line-height:1.5;
+}
+.plist li:last-child{border-bottom:none;}
+.ico{flex-shrink:0;margin-top:1px;font-size:11px;}
+.ico.g{color:var(--green);}
+.ico.a{color:var(--amber);}
+.ico.c{color:var(--cyan);}
+.plist strong{color:var(--white);}
+
+.pkg-footer{
+  padding:14px 24px 18px;
+  border-top:1px solid var(--border);
+  background:var(--card2);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.del-meta{font-family:'Share Tech Mono',monospace;font-size:10.5px;color:var(--muted);}
+.del-meta strong{color:var(--white);}
+
+.btn{
+  font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:1.5px;
+  padding:10px 26px;border:none;cursor:pointer;text-decoration:none;
+  display:inline-block;text-transform:uppercase;border-radius:2px;transition:all .15s;
+}
+.btn-g{background:var(--green2);color:#fff;}
+.btn-g:hover{background:var(--green);}
+.btn-a{background:var(--amber2);color:#000;}
+.btn-a:hover{background:var(--amber);}
+.btn-c{background:transparent;border:1px solid var(--cyan);color:var(--cyan);}
+.btn-c:hover{background:rgba(103,232,249,.08);}
+
+/* ─ niches ─ */
+.niche-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+@media(max-width:520px){.niche-grid{grid-template-columns:repeat(2,1fr);}}
+.nc{
+  padding:7px 10px;text-align:center;
+  font-family:'Share Tech Mono',monospace;font-size:10.5px;letter-spacing:.5px;
+  border:1px solid;border-radius:2px;
+}
+.nc.v{border-color:#1a4424;color:var(--green);background:#040e07;}
+.nc.l{border-color:#3d2e00;color:var(--amber);background:#0e0a00;}
+.nc.x{border-color:#3d1414;color:var(--red);background:#0a0404;}
+
+/* ─ process steps ─ */
+.step{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border);}
+.step:last-child{border-bottom:none;}
+.snum{
+  flex-shrink:0;width:36px;height:36px;
+  border:1px solid var(--green);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--green);background:#030e05;
+}
+.step h4{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.8px;color:var(--white);margin-bottom:3px;}
+.step p{font-size:13px;color:var(--ghost);line-height:1.65;}
+.step-code{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--green);letter-spacing:1px;margin-bottom:3px;}
+
+/* ─ faq ─ */
+.faq{border-bottom:1px solid var(--border);padding:15px 0;}
+.faq-q{
+  font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.5px;color:var(--amber);
+  margin-bottom:7px;display:flex;gap:10px;align-items:baseline;
+}
+.faq-q::before{content:'Q.';font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;}
+.faq-a{font-size:13.5px;color:var(--ghost);line-height:1.7;padding-left:22px;}
+.faq-a strong{color:var(--white);}
+
+/* ─ broadcast strip ─ */
+.broadcast{
+  background:repeating-linear-gradient(90deg,#0b180b 0,#0b180b 58px,#0f1e0f 58px,#0f1e0f 60px);
+  border-top:1px solid var(--green);border-bottom:1px solid var(--green);
+  padding:18px 28px;text-align:center;
+  font-family:'Bebas Neue',sans-serif;font-size:clamp(18px,3.5vw,26px);
+  letter-spacing:2.5px;color:var(--green);
+  text-shadow:0 0 24px rgba(74,222,128,.25);
+}
+
+/* ─ cta ─ */
+.cta{
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(74,222,128,.08) 0%,transparent 55%),
+    var(--surface);
+  border-top:1px solid var(--border);
+  padding:50px 28px 52px;text-align:center;
+}
+.cta-h{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,7vw,58px);letter-spacing:2px;line-height:.95;margin-bottom:12px;}
+.cta-h .g{color:var(--green);}
+.cta p{font-size:14.5px;color:var(--ghost);margin-bottom:24px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.65;}
+.cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.cta-fine{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.8px;margin-top:18px;}
+
+/* ─ misc ─ */
+hr.d{border:none;border-top:1px solid var(--border);margin:0;}
+.mono{font-family:'Share Tech Mono',monospace;}
+</style>
+</head>
+<body>
+
+<div class="tape"></div>
+<div class="statusbar">
+  <span class="left">BST MARKETPLACE // LINK BUILDING &amp; GUEST POSTS</span>
+  <span class="right">● <span class="blink">OPEN</span> — TAKING ORDERS NOW</span>
+</div>
+<div class="ticker">
+  <div class="ticker-inner">◈ REAL-TRAFFIC EDITORIAL PLACEMENTS ◈ ZERO PBN ◈ E-E-A-T COMPLIANT ◈ AI SERP OPTIMISED ◈ DA 30 TO DA 80+ ◈ GEO-VERIFIED US/UK/CA/AU ◈ WHITE-LABEL REPORTS ◈ PERMANENT LINKS ◈ MANUAL SITE AUDITS ◈ CONTEXTUAL DOFOLLOW ◈ 6-POINT VETTING PROTOCOL ◈</div>
+</div>
+
+<!-- ════ HERO ════ -->
+<div class="hero">
+  <div class="hero-eyebrow">COVERT LINKS — AUTHORITY BACKLINK SERVICE</div>
+  <h1>RANK ON <span class="g">GOOGLE.</span><br>GET CITED<br>BY <span class="a">AI.</span></h1>
+  <div class="hero-rule"></div>
+  <p class="hero-sub">
+    Guest posts engineered for the new search landscape —<br>
+    <strong>manually vetted sites, real organic traffic, E-E-A-T content,</strong><br>
+    and structured so ChatGPT, Perplexity &amp; AI Overviews surface your brand.
+  </p>
+  <div class="badges">
+    <div class="bdg g">E-E-A-T Cleared</div>
+    <div class="bdg g">Human-Led</div>
+    <div class="bdg a">AI Search Ready</div>
+    <div class="bdg g">GEO Verified</div>
+    <div class="bdg">Zero PBN</div>
+    <div class="bdg">White Label</div>
+    <div class="bdg a">Permanent Links</div>
+  </div>
+</div>
+
+<!-- ════ THE HONEST BRIEF ════ -->
+<div class="sec dark">
+  <div class="lbl">// THE SITUATION ON THE GROUND</div>
+  <h2 class="h2">If Your Links Aren't Moving <span class="g">Rankings</span>, Read This First</h2>
+  <p class="subdesc">This is the part most sellers skip. Here's what's actually happening in the link building market right now.</p>
+
+  <p style="font-size:14px;color:var(--ghost);margin-bottom:16px;line-height:1.8;">
+    You've probably been here: ordered a batch of guest posts, got live URLs back, ticked the box —
+    and three months later, nothing moved. You run the sites through Ahrefs and find
+    <strong style="color:var(--white)">zero organic traffic, Spam Scores above 10%, and referring domains that are all the same IP cluster.</strong>
+    You paid for links that Google already knows to ignore.
+  </p>
+  <p style="font-size:14px;color:var(--ghost);margin-bottom:20px;line-height:1.8;">
+    This isn't bad luck. It's the logical result of a market flooded with sellers running 2019 playbooks in 2025.
+    Mass outreach to any site that accepts posts. AI-spun content at scale. No traffic checks. No editorial standards.
+    Google's SpamBrain and Helpful Content systems have been systematically devaluing these links since late 2022.
+    <strong style="color:var(--white)">The links aren't just useless — some are actively dragging down your authority profile.</strong>
+  </p>
+
+  <div class="pg-grid">
+    <div class="pg-card">
+      <h4 class="r">❌ What You're Probably Getting Elsewhere</h4>
+      <ul class="red">
+        <li>Sites with 0–200 organic visitors/month</li>
+        <li>DR 15–25 blogs built purely to sell links</li>
+        <li>Spam Scores of 8–20% (danger zone)</li>
+        <li>Traffic majority from India/Pakistan/Bangladesh</li>
+        <li>AI-generated or copy-paste thin content</li>
+        <li>"Permanent" links removed in 6–9 months</li>
+        <li>No niche relevance — tech links on cooking blogs</li>
+        <li>10–20 other outbound links on same post</li>
+        <li>No report beyond a raw URL</li>
+      </ul>
+    </div>
+    <div class="pg-card">
+      <h4 class="g">✅ What This Service Delivers</h4>
+      <ul class="grn">
+        <li>Real organic traffic — minimum verified by Ahrefs</li>
+        <li>DA/DR checked independently, not self-reported</li>
+        <li>Spam Score below 3% — hard cutoff</li>
+        <li>60%+ traffic from US, UK, CA or AU</li>
+        <li>Human-written E-E-A-T content, editor reviewed</li>
+        <li>6-month replacement SLA in writing</li>
+        <li>Niche-matched placements only</li>
+        <li>Max 1–2 outbound links per post</li>
+        <li>Full metric report with GEO breakdown</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout a">
+    <strong>The AI Search Layer:</strong> ChatGPT, Perplexity, and Google's AI Overviews don't pull from every site on the web —
+    they pull from sources they identify as <strong>authoritative, well-structured, and topically relevant.</strong>
+    A guest post on a real editorial site with 15,000 monthly organic visitors is
+    a citation candidate for AI answers. A post on a ghost blog with 40 visitors is invisible.
+    This distinction is now the difference between a backlink that compounds over time and one that wastes your budget.
+  </div>
+</div>
+
+<!-- ════ SAMPLE AHREFS REPORTS ════ -->
+<div class="sec">
+  <div class="lbl">// SAMPLE SITE INTELLIGENCE — ACTUAL PLACEMENT EXAMPLES</div>
+  <h2 class="h2">What a <span class="g">Cleared Site</span> Looks Like</h2>
+  <p class="subdesc">Every site we use clears a 6-point audit. Below are representative samples of the metrics we require before a single word is written.</p>
+
+  <!-- AHREFS MOCKUP 1 -->
+  <p style="font-size:12px;color:var(--muted);font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-bottom:6px;text-transform:uppercase;">▶ SAMPLE SITE A — TECH / BUSINESS NICHE — PHANTOM TIER</p>
+  <div class="ah-wrap">
+    <div class="ah-topbar">
+      <div class="ah-dot" style="background:#ff5f56;"></div>
+      <div class="ah-dot" style="background:#ffbd2e;margin-left:4px;"></div>
+      <div class="ah-dot" style="background:#27c93f;margin-left:4px;"></div>
+      <span class="url">ahrefs.com/site-explorer › overview › [placement domain]</span>
+      <span class="badge">AHREFS</span>
+    </div>
+    <div class="ah-metrics">
+      <div class="ah-metric">
+        <div class="label">Domain Rating</div>
+        <div class="val orange">54</div>
+        <div class="sub">↑ from 48 (90d)</div>
+      </div>
+      <div class="ah-metric">
+        <div class="label">Ahrefs Rank</div>
+        <div class="val blue">82K</div>
+        <div class="sub">Global</div>
+      </div>
+      <div class="ah-metric">
+        <div class="label">Referring Domains</div>
+        <div class="val white">1,243</div>
+        <div class="sub">Dofollow: 847</div>
+      </div>
+      <div class="ah-metric">
+        <div class="label">Organic Traffic</div>
+        <div class="val green">18.3K</div>
+        <div class="sub">/ month</div>
+      </div>
+      <div class="ah-metric">
+        <div class="label">Organic Keywords</div>
+        <div class="val white">24.1K</div>
+        <div class="sub">Ranked</div>
+      </div>
+    </div>
+    <div class="ah-chart-area">
+      <div class="ah-chart-label">Organic Traffic — Last 12 Months</div>
+      <div class="ah-chart">
+        <svg viewBox="0 0 800 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff7043" stop-opacity=".3"/>
+              <stop offset="100%" stop-color="#ff7043" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,72 C40,68 80,65 120,60 C160,55 200,52 240,46 C280,40 320,38 360,32 C400,26 440,24 480,18 C520,14 560,12 600,8 C640,5 680,4 720,3 L800,2 L800,80 L0,80 Z" fill="url(#tg1)"/>
+          <path d="M0,72 C40,68 80,65 120,60 C160,55 200,52 240,46 C280,40 320,38 360,32 C400,26 440,24 480,18 C520,14 560,12 600,8 C640,5 680,4 720,3 L800,2" fill="none" stroke="#ff7043" stroke-width="2"/>
+          <circle cx="800" cy="2" r="4" fill="#ff7043"/>
+        </svg>
+      </div>
+      <div class="ah-chart-footer">
+        <span>May '24</span><span>Jul '24</span><span>Sep '24</span><span>Nov '24</span><span>Jan '25</span><span>Mar '25</span>
+      </div>
+    </div>
+    <div class="ah-geo">
+      <div class="ah-geo-title">Top Traffic Countries</div>
+      <div class="ah-geo-row">
+        <span class="ah-geo-flag">🇺🇸</span>
+        <span class="ah-geo-country">United States</span>
+        <div class="ah-geo-bar-wrap"><div class="ah-geo-bar" style="width:78%;"></div></div>
+        <span class="ah-geo-pct">43%</span>
+        <span class="ah-geo-traffic">7,869</span>
+      </div>
+      <div class="ah-geo-row">
+        <span class="ah-geo-flag">🇬🇧</span>
+        <span class="ah-geo-country">United Kingdom</span>
+        <div class="ah-geo-bar-wrap"><div class="ah-geo-bar" style="width:38%;"></div></div>
+        <span class="ah-geo-pct">21%</span>
+        <span class="ah-geo-traffic">3,843</span>
+      </div>
+      <div class="ah-geo-row">
+        <span class="ah-geo-flag">🇨🇦</span>
+        <span class="ah-geo-country">Canada</span>
+        <div class="ah-geo-bar-wrap"><div class="ah-geo-bar" style="width:22%;"></div></div>
+        <span class="ah-geo-pct">12%</span>
+        <span class="ah-geo-traffic">2,196</span>
+      </div>
+      <div class="ah-geo-row">
+        <span class="ah-geo-flag">🇦🇺</span>
+        <span class="ah-geo-country">Australia</span>
+        <div class="ah-geo-bar-wrap"><div class="ah-geo-bar" style="width:14%;"></div></div>
+        <span class="ah-geo-pct">8%</span>
+        <span class="ah-geo-traffic">1,464</span>
+      </div>
+      <div class="ah-geo-row">
+        <span class="ah-geo-flag">🌍</span>
+        <span class="ah-geo-country">Other</span>
+        <div class="ah-geo-bar-wrap"><div class="ah-geo-bar" style="width:18%;background:#7a88b0;"></div></div>
+        <span class="ah-geo-pct">16%</span>
+        <span class="ah-geo-traffic">2,928</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPAM SCORE MOCKUP -->
+  <p style="font-size:12px;color:var(--muted);font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-bottom:8px;text-transform:uppercase;">▶ SPAM SCORE AUDIT — MOZ PRO</p>
+  <div class="ah-spam-row">
+    <div class="ah-spam-left">
+      <div class="ah-spam-score">2%</div>
+      <div class="ah-spam-label">SPAM SCORE</div>
+    </div>
+    <div class="ah-spam-bar-wrap">
+      <div style="font-size:10px;color:var(--ah-muted);font-family:'Share Tech Mono',monospace;margin-bottom:4px;">DOMAIN SPAM SCORE — MOZ ANALYSIS</div>
+      <div class="ah-spam-bar-track">
+        <div class="ah-spam-cursor" style="left:4%;"></div>
+      </div>
+      <div class="ah-spam-labels"><span>0% CLEAN</span><span>30% MEDIUM</span><span>100% TOXIC</span></div>
+      <div class="ah-spam-verdict">✓ LOW RISK — SAFE FOR LINK PLACEMENT</div>
+    </div>
+  </div>
+
+  <!-- AHREFS MOCKUP 2 – SOVEREIGN TIER -->
+  <p style="font-size:12px;color:var(--muted);font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin:22px 0 6px;text-transform:uppercase;">▶ SAMPLE SITE B — FINANCE / BUSINESS NICHE — SOVEREIGN TIER</p>
+  <div class="ah-wrap">
+    <div class="ah-topbar">
+      <div class="ah-dot" style="background:#ff5f56;"></div>
+      <div class="ah-dot" style="background:#ffbd2e;margin-left:4px;"></div>
+      <div class="ah-dot" style="background:#27c93f;margin-left:4px;"></div>
+      <span class="url">ahrefs.com/site-explorer › overview › [placement domain]</span>
+      <span class="badge">AHREFS</span>
+    </div>
+    <div class="ah-metrics">
+      <div class="ah-metric">
+        <div class="label">Domain Rating</div>
+        <div class="val orange">71</div>
+        <div class="sub">↑ from 65 (90d)</div>
+      </div>
+      <div class="ah-metric">
+        <div class="label">Ahrefs Rank</div>
+        <div class="val blue">22K</div>
+        <div class="sub">Global</div>
+      </div>
+      <div class="ah-metric">
+        <div class="label">Referring Domains</div>
+        <div class="val white">4,817</div>
+        <div class="sub">Dofollow: 3,240</div>
+      </div>
+      <div class="ah-metric">
+        <div class="label">Organic Traffic</div>
+        <div class="val green">67.4K</div>
+        <div class="sub">/ month</div>
+      </div>
+      <div class="ah-metric">
+        <div class="label">Organic Keywords</div>
+        <div class="val white">89.2K</div>
+        <div class="sub">Ranked</div>
+      </div>
+    </div>
+    <div class="ah-chart-area">
+      <div class="ah-chart-label">Organic Traffic — Last 12 Months</div>
+      <div class="ah-chart">
+        <svg viewBox="0 0 800 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#26c281" stop-opacity=".3"/>
+              <stop offset="100%" stop-color="#26c281" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,70 C30,66 60,62 100,56 C140,50 180,47 220,42 C260,37 300,33 340,27 C370,23 400,20 440,16 C480,12 520,10 560,7 C600,5 650,4 700,3 L800,2 L800,80 L0,80Z" fill="url(#tg2)"/>
+          <path d="M0,70 C30,66 60,62 100,56 C140,50 180,47 220,42 C260,37 300,33 340,27 C370,23 400,20 440,16 C480,12 520,10 560,7 C600,5 650,4 700,3 L800,2" fill="none" stroke="#26c281" stroke-width="2"/>
+          <circle cx="800" cy="2" r="4" fill="#26c281"/>
+        </svg>
+      </div>
+      <div class="ah-chart-footer">
+        <span>May '24</span><span>Jul '24</span><span>Sep '24</span><span>Nov '24</span><span>Jan '25</span><span>Mar '25</span>
+      </div>
+    </div>
+    <div class="ah-geo">
+      <div class="ah-geo-title">Top Traffic Countries</div>
+      <div class="ah-geo-row">
+        <span class="ah-geo-flag">🇺🇸</span><span class="ah-geo-country">United States</span>
+        <div class="ah-geo-bar-wrap"><div class="ah-geo-bar" style="width:88%;"></div></div>
+        <span class="ah-geo-pct">49%</span><span class="ah-geo-traffic">33,026</span>
+      </div>
+      <div class="ah-geo-row">
+        <span class="ah-geo-flag">🇬🇧</span><span class="ah-geo-country">United Kingdom</span>
+        <div class="ah-geo-bar-wrap"><div class="ah-geo-bar" style="width:44%;"></div></div>
+        <span class="ah-geo-pct">24%</span><span class="ah-geo-traffic">16,176</span>
+      </div>
+      <div class="ah-geo-row">
+        <span class="ah-geo-flag">🇨🇦</span><span class="ah-geo-country">Canada</span>
+        <div class="ah-geo-bar-wrap"><div class="ah-geo-bar" style="width:24%;"></div></div>
+        <span class="ah-geo-pct">13%</span><span class="ah-geo-traffic">8,762</span>
+      </div>
+      <div class="ah-geo-row">
+        <span class="ah-geo-flag">🇦🇺</span><span class="ah-geo-country">Australia</span>
+        <div class="ah-geo-bar-wrap"><div class="ah-geo-bar" style="width:16%;"></div></div>
+        <span class="ah-geo-pct">9%</span><span class="ah-geo-traffic">6,066</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:20px;">
+    <strong>What You Actually Receive:</strong> Every delivery includes an Ahrefs screenshot like the ones above — taken on the day of publication — showing DR, organic traffic, referring domains, and GEO breakdown.
+    Not a fake screenshot. Not a cached image from months ago. A fresh pull, taken and timestamped on delivery day.
+    You can verify every metric independently in your own Ahrefs account.
+  </div>
+</div>
+
+<!-- ════ 6-POINT AUDIT ════ -->
+<div class="sec dark">
+  <div class="lbl">// SITE VETTING PROTOCOL — NON-NEGOTIABLE</div>
+  <h2 class="h2">Every Site Passes <span class="a">Six Checks</span> Before We Write a Word</h2>
+  <p class="subdesc">This audit runs on every candidate site, every single order. Nothing gets skipped on a busy week. These are hard thresholds, not guidelines.</p>
+
+  <div class="audit-4">
+    <div class="a-block">
+      <div class="blbl">Metric 01</div>
+      <h4>Domain Authority / DR</h4>
+      <p>We pull DA from Moz and DR from Ahrefs — independently, not from the seller's self-reported listing. Sites must clear both thresholds for their tier. We reject anything that's inflated by a sudden burst of low-quality referring domains.</p>
+      <div class="pills">
+        <span class="pill g">Moz + Ahrefs Dual Check</span>
+        <span class="pill g">Growth Trend Required</span>
+      </div>
+    </div>
+    <div class="a-block a-top">
+      <div class="blbl">Metric 02</div>
+      <h4>Spam Score — Hard Cutoff</h4>
+      <p>We run every domain through Moz Spam Score. <strong style="color:var(--white)">Anything above 3% is rejected immediately.</strong> We also cross-check against known link-farm clusters and deindexed domain registries. This protects your backlink profile from penalty risk — period.</p>
+      <div class="pills">
+        <span class="pill a">Hard Limit: &lt; 3%</span>
+        <span class="pill a">Farm Database Cross-Check</span>
+      </div>
+    </div>
+    <div class="a-block c-top">
+      <div class="blbl">Metric 03</div>
+      <h4>Organic Traffic — Ahrefs Verified</h4>
+      <p>The site must show real, growing organic search traffic with multiple ranking keywords. We check the traffic trend over 6 months. Flat or declining traffic sites are rejected — even if their DR looks fine.</p>
+      <div class="pills">
+        <span class="pill c">6-Month Trend Reviewed</span>
+        <span class="pill c">No Paid / Bot Traffic</span>
+      </div>
+    </div>
+    <div class="a-block">
+      <div class="blbl">Metric 04</div>
+      <h4>GEO Traffic Composition</h4>
+      <p>Traffic must be majority tier-1. Sites with &gt;40% traffic from South Asia, Southeast Asia, or Africa are rejected — even with good DR. We provide the GEO screenshot in every delivery report so you can verify.</p>
+      <div class="pills">
+        <span class="pill g">60%+ US/UK/CA/AU Required</span>
+        <span class="pill g">GEO Report in Delivery</span>
+      </div>
+    </div>
+    <div class="a-block a-top">
+      <div class="blbl">Metric 05</div>
+      <h4>Topical Relevance Mapping</h4>
+      <p>We map your URL's keyword context to the host site's topic cluster. A finance link on a general lifestyle blog passes surface-level checks but delivers minimal topical relevance signal. We reject off-cluster placements regardless of metrics.</p>
+      <div class="pills">
+        <span class="pill a">Semantic Cluster Match</span>
+        <span class="pill a">No Off-Niche Blogging</span>
+      </div>
+    </div>
+    <div class="a-block c-top">
+      <div class="blbl">Metric 06</div>
+      <h4>Editorial Quality Review</h4>
+      <p>A human editor reads the site's existing content. Sites running AI slop, thin category-spam articles, or obvious pay-to-post directories are blacklisted. We only place on sites with a genuine editorial voice and publishing history.</p>
+      <div class="pills">
+        <span class="pill c">Human Content Scan</span>
+        <span class="pill c">Publishing History Checked</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ DELIVERABLES ════ -->
+<div class="sec">
+  <div class="lbl">// STANDARD DELIVERABLES — EVERY ORDER, NO EXCEPTIONS</div>
+  <h2 class="h2">Everything <span class="g">Included</span> — No Upsells</h2>
+  <p class="subdesc">Every order — regardless of tier — comes with the full stack below. No stripped-down reports. No "premium report" upsell. What you see is what every customer gets.</p>
+
+  <ul class="del-list">
+    <li>
+      <div class="del-chk">✓</div>
+      <div>
+        <strong>Pre-Approval Site Shortlist</strong><br>
+        Before writing starts, you receive 3–5 vetted candidates with full metrics — DA, DR, traffic, spam score, GEO chart. You select the site. We never place on a site you haven't approved.
+        <br><span class="meta">// TRANSPARENCY PROTOCOL</span>
+      </div>
+    </li>
+    <li>
+      <div class="del-chk">✓</div>
+      <div>
+        <strong>E-E-A-T Optimised Article</strong><br>
+        Written by a human editor (AI-assisted research, human draft, editor pass). Structured with cited statistics, practical insights, and real expert framing — not a 600-word filler post dressed up with headings.
+        <br><span class="meta">// CONTENT PROTOCOL</span>
+      </div>
+    </li>
+    <li>
+      <div class="del-chk">✓</div>
+      <div>
+        <strong>Contextual Dofollow Link — In Body, Not Bio</strong><br>
+        Your link is embedded naturally within the article body — paragraph 3 to 5. Not squeezed into an author bio. Not in a footer. Not surrounded by 8 other outbound links. One or two links max per post.
+        <br><span class="meta">// LINK PROTOCOL</span>
+      </div>
+    </li>
+    <li>
+      <div class="del-chk">✓</div>
+      <div>
+        <strong>AI Search Optimised Structure</strong><br>
+        Content is formatted with proper H2/H3 hierarchy, FAQ schema, and entity-rich language so that ChatGPT, Perplexity, and Google AI Overviews can extract and cite your content as an authoritative source.
+        <br><span class="meta">// AI PROTOCOL</span>
+      </div>
+    </li>
+    <li>
+      <div class="del-chk">✓</div>
+      <div>
+        <strong>Full Metrics Report — Day of Publication</strong><br>
+        Delivered within 24 hours of going live: Live URL, DA (Moz), DR (Ahrefs), Spam Score, Organic Traffic screenshot, GEO breakdown, and Google index status confirmation.
+        <br><span class="meta">// DELIVERY PROTOCOL</span>
+      </div>
+    </li>
+    <li>
+      <div class="del-chk a">✓</div>
+      <div>
+        <strong>White-Label PDF Report</strong><br>
+        Fully client-ready. No mention of our service anywhere. Send directly to your client as your own work. Custom logo branding available for agencies on bulk orders.
+        <br><span class="meta">// AGENCY PROTOCOL</span>
+      </div>
+    </li>
+    <li>
+      <div class="del-chk a">✓</div>
+      <div>
+        <strong>Permanent Link SLA — In Writing</strong><br>
+        We commit in the order thread. If your link is removed, changed to nofollow, or the post is deleted within the guarantee window, we replace it on an equivalent or better site at zero cost. No arguing. No conditions.
+        <br><span class="meta">// SLA PROTOCOL</span>
+      </div>
+    </li>
+    <li>
+      <div class="del-chk">✓</div>
+      <div>
+        <strong>14-Day Indexation Watch</strong><br>
+        We monitor the published post for 14 days. If Google hasn't indexed the URL within that window, we investigate and expedite. You shouldn't have to babysit your links after paying for them.
+        <br><span class="meta">// INDEX PROTOCOL</span>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<!-- ════ COMPARISON ════ -->
+<div class="sec dark">
+  <div class="lbl">// MARKET COMPARISON</div>
+  <h2 class="h2">Us vs. What <span class="a">BST Actually Delivers</span></h2>
+
+  <table class="ctable">
+    <thead>
+      <tr><th>STANDARD</th><th>🟢 THIS SERVICE</th><th>⚠ TYPICAL BST</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>DA/DR independently verified (not self-reported)</td><td class="yes">CONFIRMED ✓</td><td class="no">RARELY ✗</td></tr>
+      <tr><td>Spam Score hard cutoff below 3%</td><td class="yes">ENFORCED ✓</td><td class="no">NO STANDARD ✗</td></tr>
+      <tr><td>Organic traffic verified via Ahrefs screenshot</td><td class="yes">EVERY ORDER ✓</td><td class="no">UNVERIFIED ✗</td></tr>
+      <tr><td>GEO traffic breakdown provided</td><td class="yes">ALWAYS ✓</td><td class="no">NEVER ✗</td></tr>
+      <tr><td>Client approves site before writing begins</td><td class="yes">STANDARD ✓</td><td class="no">NOT OFFERED ✗</td></tr>
+      <tr><td>Human-written + editor reviewed content</td><td class="yes">EVERY POST ✓</td><td class="em">SOMETIMES</td></tr>
+      <tr><td>AI SERP structured (FAQ schema, entities)</td><td class="yes">INCLUDED ✓</td><td class="no">NOT DONE ✗</td></tr>
+      <tr><td>Link in body paragraph (not bio/footer)</td><td class="yes">GUARANTEED ✓</td><td class="em">VARIES</td></tr>
+      <tr><td>Max 2 outbound links in post</td><td class="yes">ENFORCED ✓</td><td class="no">5–15 LINKS ✗</td></tr>
+      <tr><td>White-label PDF report included</td><td class="yes">ALWAYS ✓</td><td class="no">EXTRA COST ✗</td></tr>
+      <tr><td>Permanent link SLA — written commitment</td><td class="yes">6–12 MONTHS ✓</td><td class="no">NOT GIVEN ✗</td></tr>
+      <tr><td>14-day indexation monitoring</td><td class="yes">STANDARD ✓</td><td class="no">ZERO ✗</td></tr>
+      <tr><td>PBN-free verified editorial sites</td><td class="yes">100% CLEAN ✓</td><td class="em">UNVERIFIABLE</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ════ PACKAGE HEADER ════ -->
+<div class="pkg-hdr">
+  <div class="lbl a" style="display:block;margin-bottom:8px;">// SELECT YOUR OPERATION — FULL PRICING</div>
+  <h2 class="h2">MISSION <span class="a">PACKAGES</span></h2>
+  <p>Three clearance levels. All-inclusive pricing — no add-ons, no surprises.<br>
+  Audit, content, link, full report, and permanent guarantee included in every tier.</p>
+</div>
+
+<!-- PKG 1: GHOST -->
+<div class="pkg p1">
+  <div class="pkg-top">
+    <div>
+      <div class="codename">// CLEARANCE LEVEL ONE — OPERATION</div>
+      <div class="pkg-name">GHOST</div>
+      <div class="pkg-tagline">Solid entry-tier authority. Clean metrics. Reliable first link in a campaign.</div>
+    </div>
+    <div class="price-block">
+      <div class="price" >$89 <span>/ post</span></div>
+      <div class="price-note">PER GUEST POST · 1 DOFOLLOW LINK</div>
+    </div>
+  </div>
+  <div class="pkg-body">
+    <div>
+      <div class="col-title">SITE SPECS</div>
+      <ul class="plist">
+        <li><span class="ico c">►</span><div><strong>DA:</strong> 30–45 (Moz verified)</div></li>
+        <li><span class="ico c">►</span><div><strong>DR:</strong> 20–35 (Ahrefs verified)</div></li>
+        <li><span class="ico c">►</span><div><strong>Spam Score:</strong> Below 5%</div></li>
+        <li><span class="ico c">►</span><div><strong>Organic Traffic:</strong> 800–3,000/month verified</div></li>
+        <li><span class="ico c">►</span><div><strong>GEO:</strong> Majority tier-1 traffic</div></li>
+        <li><span class="ico c">►</span><div><strong>Niche:</strong> Broad topical relevance</div></li>
+        <li><span class="ico c">►</span><div><strong>Site Age:</strong> 12+ months publishing history</div></li>
+        <li><span class="ico c">►</span><div><strong>Outbound Links:</strong> Max 2 per post</div></li>
+      </ul>
+      <div class="col-title">CONTENT SPECS</div>
+      <ul class="plist">
+        <li><span class="ico c">►</span><div><strong>Word Count:</strong> 650–800 words</div></li>
+        <li><span class="ico c">►</span><div><strong>Writing:</strong> Human-edited, AI-researched</div></li>
+        <li><span class="ico c">►</span><div><strong>E-E-A-T:</strong> Citations, real expert framing</div></li>
+        <li><span class="ico c">►</span><div><strong>Structure:</strong> H2/H3 + AI-readable hierarchy</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-title">LINK SPECS</div>
+      <ul class="plist">
+        <li><span class="ico c">►</span><div><strong>Link Type:</strong> Contextual Dofollow (body)</div></li>
+        <li><span class="ico c">►</span><div><strong>Placement:</strong> Paragraph 3–5 of article</div></li>
+        <li><span class="ico c">►</span><div><strong>Anchor:</strong> Branded or partial match</div></li>
+        <li><span class="ico c">►</span><div><strong>Sponsored Tag:</strong> Never applied</div></li>
+        <li><span class="ico c">►</span><div><strong>Nofollow:</strong> Never — 100% dofollow</div></li>
+        <li><span class="ico c">►</span><div><strong>SLA:</strong> 6-month replacement guarantee</div></li>
+        <li><span class="ico c">►</span><div><strong>Indexation Watch:</strong> 14 days</div></li>
+      </ul>
+      <div class="col-title">REPORT & EXTRAS</div>
+      <ul class="plist">
+        <li><span class="ico c">►</span><div><strong>Delivery Report:</strong> URL + DA/DR + Spam + Traffic</div></li>
+        <li><span class="ico c">►</span><div><strong>Ahrefs Screenshot:</strong> Traffic + GEO</div></li>
+        <li><span class="ico c">►</span><div><strong>White Label:</strong> Yes — fully clean</div></li>
+        <li><span class="ico c">►</span><div><strong>Pre-Approval:</strong> 3 site options to choose from</div></li>
+        <li><span class="ico c">►</span><div><strong>Bulk Discount:</strong> 5+ orders → 10% off</div></li>
+        <li><span class="ico c">►</span><div><strong>Best For:</strong> New domains, supporting links, tiered campaigns</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pkg-footer">
+    <div>
+      <div class="del-meta">⏱ DELIVERY: <strong>7–10 BUSINESS DAYS</strong></div>
+      <div class="del-meta" style="margin-top:3px;">💳 PAYPAL · WISE · USDT/BTC</div>
+    </div>
+    <a href="#" class="btn btn-c">Order Ghost — $89 →</a>
+  </div>
+</div>
+
+<!-- PKG 2: PHANTOM -->
+<div class="pkg p2">
+  <div class="ribbon">MOST POPULAR</div>
+  <div class="pkg-top">
+    <div>
+      <div class="codename">// CLEARANCE LEVEL TWO — OPERATION</div>
+      <div class="pkg-name">PHANTOM</div>
+      <div class="pkg-tagline">High-authority. AI-optimised. The anchor of a serious link building campaign.</div>
+    </div>
+    <div class="price-block">
+      <div class="price">$169 <span>/ post</span></div>
+      <div class="price-note">PER GUEST POST · 1 DOFOLLOW LINK</div>
+    </div>
+  </div>
+  <div class="pkg-body">
+    <div>
+      <div class="col-title">SITE SPECS</div>
+      <ul class="plist">
+        <li><span class="ico a">►</span><div><strong>DA:</strong> 45–62 (Moz verified)</div></li>
+        <li><span class="ico a">►</span><div><strong>DR:</strong> 38–58 (Ahrefs verified)</div></li>
+        <li><span class="ico a">►</span><div><strong>Spam Score:</strong> Strictly below 3%</div></li>
+        <li><span class="ico a">►</span><div><strong>Organic Traffic:</strong> 3,000–15,000/month verified</div></li>
+        <li><span class="ico a">►</span><div><strong>GEO:</strong> 60%+ US/UK/CA/AU confirmed</div></li>
+        <li><span class="ico a">►</span><div><strong>Niche:</strong> Tight topical alignment required</div></li>
+        <li><span class="ico a">►</span><div><strong>Referring Domains:</strong> 300+ unique LRDs</div></li>
+        <li><span class="ico a">►</span><div><strong>Site Age:</strong> 2+ years, 50+ published articles</div></li>
+        <li><span class="ico a">►</span><div><strong>Outbound Links:</strong> Max 2 per post (strictly enforced)</div></li>
+      </ul>
+      <div class="col-title">CONTENT SPECS</div>
+      <ul class="plist">
+        <li><span class="ico a">►</span><div><strong>Word Count:</strong> 900–1,100 words</div></li>
+        <li><span class="ico a">►</span><div><strong>Writing:</strong> Human writer + editorial review pass</div></li>
+        <li><span class="ico a">►</span><div><strong>E-E-A-T:</strong> Cited stats, expert voice, author bio</div></li>
+        <li><span class="ico a">►</span><div><strong>AI Structure:</strong> FAQ schema, entity optimisation</div></li>
+        <li><span class="ico a">►</span><div><strong>Internal Links:</strong> 2–3 host-site internal links</div></li>
+        <li><span class="ico a">►</span><div><strong>Images:</strong> 1 royalty-free image included</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-title">LINK SPECS</div>
+      <ul class="plist">
+        <li><span class="ico a">►</span><div><strong>Link Type:</strong> Contextual Dofollow (deep body)</div></li>
+        <li><span class="ico a">►</span><div><strong>Placement:</strong> Strategic paragraph — reviewed by SEO lead</div></li>
+        <li><span class="ico a">►</span><div><strong>Anchor:</strong> Branded, partial, or LSI — your choice</div></li>
+        <li><span class="ico a">►</span><div><strong>Anchor Review:</strong> We flag over-optimisation risk before placing</div></li>
+        <li><span class="ico a">►</span><div><strong>Sponsored Tag:</strong> Never</div></li>
+        <li><span class="ico a">►</span><div><strong>SLA:</strong> 6-month replacement guarantee</div></li>
+        <li><span class="ico a">►</span><div><strong>Indexation Watch:</strong> 14 days</div></li>
+      </ul>
+      <div class="col-title">REPORT & EXTRAS</div>
+      <ul class="plist">
+        <li><span class="ico a">►</span><div><strong>Full Report:</strong> URL + DA/DR + Spam + Traffic + GEO</div></li>
+        <li><span class="ico a">►</span><div><strong>Ahrefs Screenshots:</strong> Metrics + Traffic chart + GEO</div></li>
+        <li><span class="ico a">►</span><div><strong>White Label:</strong> Client-ready PDF format</div></li>
+        <li><span class="ico a">►</span><div><strong>Pre-Approval:</strong> 3–4 vetted sites shortlisted</div></li>
+        <li><span class="ico a">►</span><div><strong>Anchor Check:</strong> Free over-optimisation review</div></li>
+        <li><span class="ico a">►</span><div><strong>Bulk Discount:</strong> 5+ → 12% off · 10+ → 18% off</div></li>
+        <li><span class="ico a">►</span><div><strong>Best For:</strong> Money pages, affiliate sites, mid-competition niches</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pkg-footer">
+    <div>
+      <div class="del-meta">⏱ DELIVERY: <strong>8–12 BUSINESS DAYS</strong></div>
+      <div class="del-meta" style="margin-top:3px;">💳 PAYPAL · WISE · USDT/BTC</div>
+    </div>
+    <a href="#" class="btn btn-a">Order Phantom — $169 →</a>
+  </div>
+</div>
+
+<!-- PKG 3: SOVEREIGN -->
+<div class="pkg p3">
+  <div class="pkg-top">
+    <div>
+      <div class="codename">// CLEARANCE LEVEL THREE — OPERATION</div>
+      <div class="pkg-name">SOVEREIGN</div>
+      <div class="pkg-tagline">Elite-authority. Top editorial media. Built for competitive campaigns and agency clients.</div>
+    </div>
+    <div class="price-block">
+      <div class="price">$299 <span>/ post</span></div>
+      <div class="price-note">PER GUEST POST · 1 PRIMARY + 1 BONUS LINK</div>
+    </div>
+  </div>
+  <div class="pkg-body">
+    <div>
+      <div class="col-title">SITE SPECS</div>
+      <ul class="plist">
+        <li><span class="ico g">►</span><div><strong>DA:</strong> 62–80+ (Moz verified)</div></li>
+        <li><span class="ico g">►</span><div><strong>DR:</strong> 55–75+ (Ahrefs verified)</div></li>
+        <li><span class="ico g">►</span><div><strong>Spam Score:</strong> Below 2% — elite threshold</div></li>
+        <li><span class="ico g">►</span><div><strong>Organic Traffic:</strong> 15,000–80,000+/month verified</div></li>
+        <li><span class="ico g">►</span><div><strong>GEO:</strong> 70%+ US/UK/CA/AU enforced</div></li>
+        <li><span class="ico g">►</span><div><strong>Niche:</strong> Exact topical authority alignment only</div></li>
+        <li><span class="ico g">►</span><div><strong>Referring Domains:</strong> 800+ unique LRDs</div></li>
+        <li><span class="ico g">►</span><div><strong>Site Age:</strong> 3+ years, active editorial team</div></li>
+        <li><span class="ico g">►</span><div><strong>Site Type:</strong> Industry authority / established trade media</div></li>
+        <li><span class="ico g">►</span><div><strong>Social Presence:</strong> Active audience, real engagement</div></li>
+      </ul>
+      <div class="col-title">CONTENT SPECS</div>
+      <ul class="plist">
+        <li><span class="ico g">►</span><div><strong>Word Count:</strong> 1,100–1,400 words</div></li>
+        <li><span class="ico g">►</span><div><strong>Writing:</strong> Senior strategist + full editor review</div></li>
+        <li><span class="ico g">►</span><div><strong>E-E-A-T:</strong> Research-backed, studies cited, entity-rich</div></li>
+        <li><span class="ico g">►</span><div><strong>AI Structure:</strong> Full schema — FAQ + HowTo + entity graph</div></li>
+        <li><span class="ico g">►</span><div><strong>Internal Links:</strong> 3–5 strategic internal links</div></li>
+        <li><span class="ico g">►</span><div><strong>Media:</strong> 2 images + optional custom data table</div></li>
+        <li><span class="ico g">►</span><div><strong>Topical Depth:</strong> Deep niche research — genuinely useful content</div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="col-title">LINK SPECS</div>
+      <ul class="plist">
+        <li><span class="ico g">►</span><div><strong>Primary Link:</strong> Contextual Dofollow (body, strategic position)</div></li>
+        <li><span class="ico g">►</span><div><strong>Bonus Link:</strong> 1 additional dofollow to a supporting page</div></li>
+        <li><span class="ico g">►</span><div><strong>Anchor Strategy:</strong> Full profile audit before anchor selection</div></li>
+        <li><span class="ico g">►</span><div><strong>Placement Review:</strong> SEO lead signs off on final placement</div></li>
+        <li><span class="ico g">►</span><div><strong>Sponsored Tag:</strong> Never — 100% editorial</div></li>
+        <li><span class="ico g">►</span><div><strong>SLA:</strong> 12-month extended replacement guarantee</div></li>
+        <li><span class="ico g">►</span><div><strong>Indexation Watch:</strong> 30 days extended monitoring</div></li>
+      </ul>
+      <div class="col-title">REPORT, EXTRAS & BONUSES</div>
+      <ul class="plist">
+        <li><span class="ico g">►</span><div><strong>Elite Report:</strong> Full metrics + cache check + index status</div></li>
+        <li><span class="ico g">►</span><div><strong>30-Day Ahrefs Comparison:</strong> DR before vs. 30 days after</div></li>
+        <li><span class="ico g">►</span><div><strong>White-Label PDF:</strong> Brandable, client-presentable</div></li>
+        <li><span class="ico g">►</span><div><strong>Pre-Approval:</strong> 5 vetted sites with full metric comparison</div></li>
+        <li><span class="ico g">►</span><div><strong>Anchor Profile Audit:</strong> Free — we map your existing anchor distribution</div></li>
+        <li><span class="ico g">►</span><div><strong>BONUS:</strong> 1 free niche edit link on a DA 40+ real-traffic site</div></li>
+        <li><span class="ico g">►</span><div><strong>Bulk Discount:</strong> 3+ → 10% · 5+ → 15% · 10+ → custom quote</div></li>
+        <li><span class="ico g">►</span><div><strong>Best For:</strong> Competitive keywords, flagship money pages, agency client campaigns</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pkg-footer">
+    <div>
+      <div class="del-meta">⏱ DELIVERY: <strong>10–14 BUSINESS DAYS</strong></div>
+      <div class="del-meta" style="margin-top:3px;">💳 PAYPAL · WISE · USDT/BTC</div>
+    </div>
+    <a href="#" class="btn btn-g">Order Sovereign — $299 →</a>
+  </div>
+</div>
+
+<div style="padding:0 28px 28px;">
+  <div class="callout a" style="margin:0;">
+    <strong>AGENCY &amp; BULK ORDERS:</strong> Running a campaign of 10+ posts? Message before ordering for a custom brief, bulk pricing table, white-label invoicing, and a dedicated account manager.
+    We work with SEO agencies who resell to clients — full white-label support, priority queue, and monthly reporting options available.
+  </div>
+</div>
+
+<!-- ════ NICHES ════ -->
+<div class="sec dark">
+  <div class="lbl">// NICHE CLEARANCE STATUS</div>
+  <h2 class="h2">Covered <span class="g">Niches</span></h2>
+  <p class="subdesc">Ask before ordering if your niche is marked LIMITED. We'll check availability and confirm before you pay anything.</p>
+  <div class="niche-grid">
+    <div class="nc v">Technology</div><div class="nc v">Digital Marketing</div>
+    <div class="nc v">Finance / Fintech</div><div class="nc v">Business / SaaS</div>
+    <div class="nc v">Health &amp; Wellness</div><div class="nc v">Real Estate</div>
+    <div class="nc v">Education</div><div class="nc v">Legal / Law</div>
+    <div class="nc v">Travel</div><div class="nc v">Lifestyle / Home</div>
+    <div class="nc v">Automotive</div><div class="nc v">E-commerce</div>
+    <div class="nc l">CBD / Hemp</div><div class="nc l">Crypto / Web3</div>
+    <div class="nc l">Gambling / Betting</div><div class="nc l">Dating</div>
+    <div class="nc x">Adult (18+)</div><div class="nc x">Pharma (Rx)</div>
+    <div class="nc x">Weapons</div><div class="nc x">Illegal Services</div>
+  </div>
+  <div style="display:flex;gap:18px;margin-top:10px;font-family:'Share Tech Mono',monospace;font-size:10.5px;flex-wrap:wrap;">
+    <span style="color:var(--green);">■ AVAILABLE</span>
+    <span style="color:var(--amber);">■ LIMITED — ASK FIRST</span>
+    <span style="color:var(--red);">■ NOT ACCEPTED</span>
+  </div>
+</div>
+
+<!-- ════ PROCESS ════ -->
+<div class="sec">
+  <div class="lbl">// STANDARD OPERATING PROCEDURE</div>
+  <h2 class="h2">How Every <span class="a">Operation Runs</span></h2>
+  <p class="subdesc">From your order to the live URL — every step, in plain language.</p>
+
+  <div class="step">
+    <div class="snum">1</div>
+    <div>
+      <div class="step-code">// INITIATION</div>
+      <h4>You Submit the Brief</h4>
+      <p>Tell me: target URL, anchor text preference, niche, and GEO focus. That's it.
+      I'll confirm the order, acknowledge the specs, and the clock starts. No lengthy forms.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="snum">2</div>
+    <div>
+      <div class="step-code">// RECONNAISSANCE</div>
+      <h4>Full 6-Point Site Audit</h4>
+      <p>I run every candidate site through the full protocol — DA/DR, spam score, traffic trend, GEO breakdown, niche relevance, and editorial content quality.
+      Sites that don't clear all six checks don't make the shortlist, regardless of how many I have to review.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="snum">3</div>
+    <div>
+      <div class="step-code">// APPROVAL</div>
+      <h4>You Choose the Site</h4>
+      <p>You receive a shortlist of cleared sites with full metrics attached. You pick the one you're most comfortable with.
+      <strong style="color:var(--white)">Nothing moves to writing until you've approved the placement site.</strong> You're never surprised by where your link ended up.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="snum">4</div>
+    <div>
+      <div class="step-code">// CREATION</div>
+      <h4>Article Written — E-E-A-T to Spec</h4>
+      <p>A human writer drafts the article using your niche research and the site's editorial voice. An editor reviews it for E-E-A-T compliance, accuracy, and AI-search readiness.
+      Your link is woven into the body naturally — not bolted on at the end.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="snum">5</div>
+    <div>
+      <div class="step-code">// DEPLOYMENT</div>
+      <h4>Editorial Submission &amp; Publication</h4>
+      <p>We submit to the publisher's editor. On approval, the article goes live with your dofollow link active. We wait for Google confirmation of the URL being live before counting it as delivered.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="snum">6</div>
+    <div>
+      <div class="step-code">// DEBRIEF</div>
+      <h4>Full Report Delivered Within 24 Hours</h4>
+      <p>Live URL, DA, DR, spam score, Ahrefs traffic screenshot, GEO breakdown, and index status — white-label formatted and ready to send to your client. 14-day indexation monitoring begins automatically.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════ FAQ ════ -->
+<div class="sec dark">
+  <div class="lbl">// FREQUENTLY ASKED</div>
+  <h2 class="h2">Questions <span class="g">Answered</span></h2>
+
+  <div class="faq">
+    <div class="faq-q">Are these real editorial sites or PBNs?</div>
+    <p class="faq-a">Real, independently owned editorial sites — full stop. Not a network. Not interlinked blogs. Not expired domain rehashes. Every site publishes real content for a real audience and has organic Google rankings across multiple keywords. If you're ever unsure about a suggested placement, I'll send you the Ahrefs overview before writing starts so you can verify everything yourself.</p>
+  </div>
+  <div class="faq">
+    <div class="faq-q">Why does this cost more than $30 guest posts on Fiverr?</div>
+    <p class="faq-a"><strong>Because those $30 posts are placed on sites with zero organic traffic that Google has already devalued.</strong> You're not paying for a live URL — you're paying for link equity that actually transfers. A link on a site with 15,000 real monthly visitors costs more to secure than a link on a ghost blog because the publisher has something worth protecting. That site protection is exactly what makes the link valuable. Cheap links are cheap for a reason.</p>
+  </div>
+  <div class="faq">
+    <div class="faq-q">What if a link is removed after delivery?</div>
+    <p class="faq-a">Ghost and Phantom packages carry a 6-month written replacement SLA. Sovereign carries 12 months. If your link is removed, changed to nofollow, or the post is deleted within the guarantee period, I replace it on a comparable or better site at zero cost. This commitment goes in the order thread — in writing — not buried in terms and conditions.</p>
+  </div>
+  <div class="faq">
+    <div class="faq-q">Can I provide my own content?</div>
+    <p class="faq-a">Yes. If you have an article you'd like placed, I'll review it against the publisher's editorial guidelines and flag any edits needed before submission. A small editorial review fee applies on Phantom and Sovereign tiers. Note: if the content is visibly AI-generated without a human pass, most publishers will reject it — we'll flag this before proceeding.</p>
+  </div>
+  <div class="faq">
+    <div class="faq-q">Do you offer refunds?</div>
+    <p class="faq-a">If I can't secure a qualifying placement in your niche within 21 days, you receive a full refund. For delivered orders — if the link doesn't meet the stated metrics (DA, DR, traffic, spam score), I either replace it or refund. I've never needed to issue a refund for non-delivery, but the policy exists in writing so you know where you stand before ordering.</p>
+  </div>
+  <div class="faq">
+    <div class="faq-q">How does this help with AI search (ChatGPT, Perplexity)?</div>
+    <p class="faq-a">AI answer engines like ChatGPT and Perplexity pull citations from sources they identify as high-authority, well-structured, and topically relevant. A backlink on a real-traffic editorial site — paired with content that has FAQ schema, proper entity coverage, and cited stats — has a meaningful chance of being surfaced as a source in AI-generated answers. A link on a zero-traffic blog with no structure never will be. This distinction is why we build content the way we do.</p>
+  </div>
+  <div class="faq">
+    <div class="faq-q">I'm an agency — can I resell this service to clients?</div>
+    <p class="faq-a">This is how most of our volume customers work. All reports are white-label by default — no mention of this service anywhere. We can accommodate custom report branding, bulk invoicing, and dedicated Slack/Telegram account management for agencies running 10+ posts per month. Message before placing a large order and we'll set up a proper workflow.</p>
+  </div>
+</div>
+
+<!-- ════ BROADCAST ════ -->
+<div class="broadcast">◈ STOP BUYING LINKS — START BUILDING AUTHORITY ◈</div>
+
+<!-- ════ CTA ════ -->
+<div class="cta">
+  <div class="lbl a" style="display:block;margin-bottom:10px;">// READY TO DEPLOY? INITIATE YOUR ORDER</div>
+  <h2 class="cta-h">BUILD AUTHORITY.<br><span class="g">RANK. GET CITED.</span></h2>
+  <p>Drop your niche, target URL, and preferred anchor in a message.
+  I'll reply within 12 hours with a vetted site shortlist, confirmed availability, and a firm quote —
+  before you commit to anything.</p>
+  <div class="cta-row">
+    <a href="#" class="btn btn-g" style="font-size:15px;padding:12px 30px;">📦 Place an Order</a>
+    <a href="#" class="btn btn-a" style="font-size:15px;padding:12px 30px;">💬 Get a Custom Quote</a>
+  </div>
+  <div class="cta-fine">PAYPAL · WISE · USDT · BTC &nbsp;|&nbsp; DELIVERY 7–14 DAYS &nbsp;|&nbsp; WHITE LABEL &nbsp;|&nbsp; AGENCY FRIENDLY &nbsp;|&nbsp; BULK DISCOUNTS</div>
+</div>
+
+<div class="tape"></div>
+</body>
+</html>
